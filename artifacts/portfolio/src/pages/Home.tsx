@@ -5,8 +5,8 @@ import { SkillsOrbit } from "@/components/SkillsOrbit";
 import { AiChat } from "@/components/AiChat";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { ArrowRight, Terminal, Activity, Code, Database, BrainCircuit, Download, Mail, Linkedin } from "lucide-react";
+import { ProjectExplorer } from "@/components/ProjectExplorer";
 
 const RESUME_URL = "/resume.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/";
@@ -61,27 +61,6 @@ function MetricCounter({ value, label, suffix = "" }: { value: number, label: st
   );
 }
 
-function ProjectCard({ title, category, description, tags }: any) {
-  return (
-    <motion.div variants={fadeUp}>
-      <Card className="group h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-300 overflow-hidden cursor-pointer relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        <div className="p-6 relative z-10 flex flex-col h-full">
-          <div className="text-xs font-mono text-primary mb-4 tracking-widest">{category}</div>
-          <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">{title}</h3>
-          <p className="text-sm text-muted-foreground mb-6 flex-1">{description}</p>
-          <div className="flex flex-wrap gap-2 mt-auto">
-            {tags.map((tag: string) => (
-              <span key={tag} className="text-xs px-2 py-1 rounded bg-secondary text-secondary-foreground font-mono">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Card>
-    </motion.div>
-  );
-}
 
 export default function Home() {
   return (
@@ -197,43 +176,18 @@ export default function Home() {
       {/* PROJECTS */}
       <AnimatedSection id="projects" className="py-24 bg-card/30 border-y border-border/50">
         <div className="container mx-auto px-6">
-          <motion.div variants={fadeUp} className="mb-16">
+          <motion.div variants={fadeUp} className="mb-10">
             <h2 className="text-3xl font-bold font-mono tracking-tight mb-4 flex items-center gap-3">
-              <Code className="text-primary" /> EXPERIENCE CENTER
+              <Code className="text-primary" /> PROJECTS <span className="text-primary/60 text-2xl">(8)</span>
             </h2>
-            <div className="w-20 h-1 bg-primary" />
+            <div className="w-20 h-1 bg-primary mb-4" />
+            <p className="text-muted-foreground text-sm max-w-xl">
+              Enterprise case studies across analytics, BI, AI, and automation. Click any project to explore the full engagement.
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ProjectCard 
-              category="EXECUTIVE BI"
-              title="Sales Performance Dashboard"
-              description="Comprehensive executive dashboard tracking sales KPIs, regional performance, and forecasting metrics."
-              tags={["Power BI", "SQL Server", "DAX"]}
-            />
-            <ProjectCard 
-              category="CUSTOMER EXPERIENCE"
-              title="NPS Management Platform"
-              description="End-to-end sentiment analysis and tracking platform for continuous customer feedback loops."
-              tags={["Python", "Pandas", "Tableau"]}
-            />
-            <ProjectCard 
-              category="AI / COMPUTER VISION"
-              title="CCTV Analytics"
-              description="AI-powered attendance and productivity tracking using computer vision on existing security feeds."
-              tags={["YOLO", "OpenCV", "TensorFlow"]}
-            />
-            <ProjectCard 
-              category="OPERATIONS"
-              title="Healthcare Intelligence"
-              description="Real-time operational dashboard for diagnostic centers, tracking TAT and equipment utilization."
-              tags={["Databricks", "Azure", "Power BI"]}
-            />
-          </div>
-          <motion.div variants={fadeUp} className="mt-12 text-center">
-            <Button variant="outline" className="font-mono tracking-widest border-primary/30">
-              LOAD MORE ARCHIVES <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
+          <motion.div variants={fadeUp}>
+            <ProjectExplorer />
           </motion.div>
         </div>
       </AnimatedSection>
