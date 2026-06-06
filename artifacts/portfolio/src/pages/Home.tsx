@@ -6,7 +6,12 @@ import { AiChat } from "@/components/AiChat";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, Terminal, Activity, Code, Database, BrainCircuit, ExternalLink, Download } from "lucide-react";
+import { ArrowRight, Terminal, Activity, Code, Database, BrainCircuit, Download, Mail, Linkedin } from "lucide-react";
+
+const RESUME_URL = "/resume.pdf";
+const LINKEDIN_URL = "https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/";
+const EMAIL = "ragilimmanuvel@gmail.com";
+const MAILTO = `mailto:${EMAIL}?subject=Opportunity%20for%20Ragil%20Immanuvel&body=Hi%20Ragil%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.%0A%0ABest%20Regards%2C`;
 
 import type { Variants } from "framer-motion";
 
@@ -110,11 +115,18 @@ export default function Home() {
             
             <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
               <Button size="lg" className="font-mono tracking-wider bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => document.getElementById('projects')?.scrollIntoView({behavior: 'smooth'})}>
-                EXPLORE WORK <ArrowRight className="w-4 h-4 ml-2" />
+                EXPLORE MY WORK <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-              <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/30 hover:bg-primary/10">
-                <Download className="w-4 h-4 mr-2" /> VIEW RESUME
-              </Button>
+              <a href={RESUME_URL} download="Ragil_Immanuvel_Resume.pdf">
+                <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/30 hover:bg-primary/10">
+                  <Download className="w-4 h-4 mr-2" /> DOWNLOAD RESUME
+                </Button>
+              </a>
+              <a href={MAILTO}>
+                <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/20 hover:bg-primary/5">
+                  <Mail className="w-4 h-4 mr-2" /> CONTACT ME
+                </Button>
+              </a>
             </motion.div>
           </motion.div>
 
@@ -169,7 +181,7 @@ export default function Home() {
       </AnimatedSection>
 
       {/* IMPACT METRICS */}
-      <AnimatedSection className="py-24">
+      <AnimatedSection id="impact" className="py-24">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             <MetricCounter value={25} suffix="%" label="Efficiency Up" />
@@ -243,7 +255,7 @@ export default function Home() {
       </AnimatedSection>
 
       {/* AI CHAT & EXPLORING */}
-      <AnimatedSection id="experience" className="py-24 bg-card/30 border-y border-border/50">
+      <AnimatedSection id="ai" className="py-24 bg-card/30 border-y border-border/50">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
@@ -306,29 +318,136 @@ export default function Home() {
         </div>
       </AnimatedSection>
 
-      {/* CONTACT */}
-      <AnimatedSection id="contact" className="py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary/5" />
+      {/* HIRE ME CTA */}
+      <AnimatedSection className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(0,229,255,0.07) 0%, transparent 70%)" }} />
         <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-          <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-black mb-6">
-            LET'S BUILD SOMETHING <br/><span className="text-primary">DATA-DRIVEN</span>
+          <motion.div variants={fadeUp} className="inline-block font-mono text-xs tracking-[0.3em] text-primary mb-6 px-4 py-2 border border-primary/30 rounded-full">
+            OPEN TO OPPORTUNITIES
+          </motion.div>
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-black mb-6 leading-tight">
+            Looking for someone who can turn<br />
+            <span className="text-primary">data into business impact?</span>
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-xl text-muted-foreground mb-10">
-            Open to roles in Data Analytics, Business Intelligence, and AI Solutions.
+          <motion.p variants={fadeUp} className="text-lg text-muted-foreground mb-10">
+            Interested in analytics, business intelligence, automation, or AI-driven solutions? Let's connect.
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90">
-              INITIATE CONTACT <ExternalLink className="w-4 h-4 ml-2" />
-            </Button>
-            <Button size="lg" variant="outline" className="font-mono font-bold tracking-widest border-primary/30 hover:bg-primary/10">
-              LINKEDIN
-            </Button>
+            <a href={MAILTO}>
+              <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 px-10">
+                LET'S TALK <Mail className="w-4 h-4 ml-2" />
+              </Button>
+            </a>
           </motion.div>
         </div>
       </AnimatedSection>
-      
-      <footer className="py-6 border-t border-border/50 text-center text-xs font-mono text-muted-foreground">
-        © {new Date().getFullYear()} RAGIL IMMANUVEL // RAGIL.OS SYSTEM v1.0.0
+
+      {/* CONTACT */}
+      <AnimatedSection id="contact" className="py-20 bg-card/30 border-t border-border/50">
+        <div className="container mx-auto px-6">
+          <motion.div variants={fadeUp} className="mb-12">
+            <h2 className="text-3xl font-bold font-mono tracking-tight mb-4">LET'S BUILD SOMETHING DATA-DRIVEN</h2>
+            <p className="text-muted-foreground">Interested in analytics, business intelligence, automation, or AI-driven solutions? Let's connect.</p>
+            <div className="w-20 h-1 bg-primary mt-4" />
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl">
+            {/* Email */}
+            <motion.a
+              variants={fadeUp}
+              href={MAILTO}
+              className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Mail className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-mono text-xs text-muted-foreground tracking-widest mb-1">EMAIL</div>
+                <div className="font-mono text-sm text-primary break-all">{EMAIL}</div>
+              </div>
+            </motion.a>
+
+            {/* LinkedIn */}
+            <motion.a
+              variants={fadeUp}
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Linkedin className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-mono text-xs text-muted-foreground tracking-widest mb-1">LINKEDIN</div>
+                <div className="font-mono text-sm text-primary">Connect on LinkedIn</div>
+              </div>
+            </motion.a>
+
+            {/* Resume */}
+            <motion.a
+              variants={fadeUp}
+              href={RESUME_URL}
+              download="Ragil_Immanuvel_Resume.pdf"
+              className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Download className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-mono text-xs text-muted-foreground tracking-widest mb-1">RESUME</div>
+                <div className="font-mono text-sm text-primary">Download PDF</div>
+              </div>
+            </motion.a>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* FOOTER */}
+      <footer className="py-12 border-t border-border/50 bg-card/20">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-center md:text-left">
+              <div className="font-mono font-bold text-xl text-primary mb-1">RAGIL<span className="text-foreground">.OS</span></div>
+              <div className="text-sm text-muted-foreground max-w-xs">
+                Data Analyst · Business Intelligence · Business Analyst · AI Solutions Builder
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+              <a
+                href={MAILTO}
+                className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Mail className="w-4 h-4" /> Email
+              </a>
+              <a
+                href={RESUME_URL}
+                download="Ragil_Immanuvel_Resume.pdf"
+                className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Download className="w-4 h-4" /> Resume
+              </a>
+            </div>
+
+            <div className="text-center md:text-right">
+              <div className="font-mono text-xs text-muted-foreground">
+                © {new Date().getFullYear()} Ragil Immanuvel
+              </div>
+              <div className="font-mono text-xs text-muted-foreground/50 mt-1">
+                RAGIL.OS SYSTEM v1.0.0
+              </div>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );

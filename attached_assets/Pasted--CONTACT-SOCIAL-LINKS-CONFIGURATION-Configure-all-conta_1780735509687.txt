@@ -1,0 +1,203 @@
+# CONTACT & SOCIAL LINKS CONFIGURATION
+
+Configure all contact buttons, navigation items, footer links, and CTA buttons with real actions.
+
+---
+
+## EMAIL BUTTON
+
+Display:
+
+[ragilimmanuvel@gmail.com](mailto:ragilimmanuvel@gmail.com)
+
+When clicked:
+
+Open the user's default email client using:
+
+mailto:ragilimmanuvel@gmail.com
+
+Pre-fill:
+
+Subject:
+Opportunity for Ragil Immanuvel
+
+Body:
+Hi Ragil,
+
+I came across your portfolio and would like to discuss an opportunity.
+
+Best Regards,
+
+---
+
+## LINKEDIN BUTTON
+
+LinkedIn URL:
+
+https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/
+
+Behavior:
+
+* Open in a new browser tab
+* Use target="_blank"
+* Use rel="noopener noreferrer"
+
+Button Text:
+
+Connect on LinkedIn
+
+---
+
+## RESUME BUTTON
+
+Use the uploaded PDF resume as the downloadable resume.
+
+Create:
+
+Download Resume
+
+Behavior:
+
+* Direct PDF download
+* Open PDF preview option
+* Available in:
+
+  * Hero Section
+  * Navigation Bar
+  * Footer
+  * Contact Section
+
+---
+
+## CONTACT SECTION
+
+Title:
+
+Let's Build Something Data-Driven
+
+Subtitle:
+
+Interested in analytics, business intelligence, automation, or AI-driven solutions? Let's connect.
+
+Display:
+
+Email:
+[ragilimmanuvel@gmail.com](mailto:ragilimmanuvel@gmail.com)
+
+LinkedIn:
+https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/
+
+Resume Download
+
+---
+
+## HERO SECTION CTA BUTTONS
+
+Button 1:
+
+Explore My Work
+
+Scroll to Projects
+
+---
+
+Button 2:
+
+Download Resume
+
+Download uploaded PDF
+
+---
+
+Button 3:
+
+Contact Me
+
+Open email compose window
+
+mailto:ragilimmanuvel@gmail.com
+
+---
+
+## NAVIGATION BAR
+
+Include:
+
+Home
+About
+Impact
+Projects
+Skills
+Experience
+Ask Ragil AI
+Contact
+
+Actions:
+
+Download Resume
+LinkedIn
+
+---
+
+## FOOTER
+
+Display:
+
+Ragil Immanuvel
+
+Data Analyst | Business Intelligence Professional | Business Analyst | AI Solutions Builder
+
+Quick Links:
+
+* LinkedIn
+* Email
+* Resume
+
+Copyright:
+© 2026 Ragil Immanuvel. All rights reserved.
+
+---
+
+## HIRE ME CTA
+
+Add a prominent section before the footer.
+
+Headline:
+
+Looking for someone who can turn data into business impact?
+
+CTA Button:
+
+Let's Talk
+
+Action:
+
+Open email compose window to:
+
+[ragilimmanuvel@gmail.com](mailto:ragilimmanuvel@gmail.com)
+
+Subject:
+
+Opportunity for Ragil Immanuvel
+
+---
+
+## ASK RAGIL AI ENHANCEMENT
+
+When users ask:
+
+How can I contact Ragil?
+
+The AI should respond:
+
+"You can reach Ragil via email at [ragilimmanuvel@gmail.com](mailto:ragilimmanuvel@gmail.com) or connect with him on LinkedIn at https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/"
+
+When users ask:
+
+Can I download Ragil's resume?
+
+The AI should provide the resume download link available on the portfolio.
+
+---
+
+Ensure every contact button, icon, card, footer link, and CTA is fully functional and uses the real contact information above.
