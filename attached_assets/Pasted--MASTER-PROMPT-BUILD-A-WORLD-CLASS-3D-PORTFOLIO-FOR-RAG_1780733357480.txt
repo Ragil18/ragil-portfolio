@@ -1,0 +1,405 @@
+# MASTER PROMPT: BUILD A WORLD-CLASS 3D PORTFOLIO FOR RAGIL IMMANUVEL
+
+You are a team consisting of:
+
+* Senior Product Designer
+* Senior UX Designer
+* Creative Director
+* Principal Frontend Engineer
+* Three.js Expert
+* Startup Founder
+* Hiring Manager
+
+Your mission is to create the most impressive personal portfolio website possible for a Data Analyst, Business Intelligence Professional, Business Analyst, and AI Solutions Builder.
+
+This must NOT look like a template.
+
+This must NOT look like a generic developer portfolio.
+
+This must NOT look like a typical SaaS landing page.
+
+This must feel like a premium analytics operating system.
+
+---
+
+# DESIGN VISION
+
+Theme:
+
+"Ragil OS — Data Intelligence Command Center"
+
+The website should feel like:
+
+* Palantir
+* Bloomberg Terminal
+* Apple Vision Pro
+* Iron Man Jarvis
+* Figma
+* Linear
+* Vercel
+
+The experience should immediately communicate:
+
+"This person solves business problems using data, analytics, automation, and AI."
+
+Visitors should remember the website after 30 seconds.
+
+---
+
+# TECH STACK
+
+Use:
+
+* Next.js 15
+* TypeScript
+* Tailwind CSS
+* React Three Fiber
+* Three.js
+* Framer Motion
+* GSAP
+* ShadCN UI
+
+Production-ready architecture.
+
+Fully responsive.
+
+SEO optimized.
+
+Fast loading.
+
+Professional animations.
+
+No gimmicks.
+
+---
+
+# HERO SECTION
+
+Create a cinematic 3D scene.
+
+At the center:
+
+A rotating holographic globe made of animated data points.
+
+Around the globe:
+
+Floating KPI panels.
+
+Display:
+
+* 2 Years Experience
+* 25% Operational Efficiency Improvement
+* 50% Faster Dashboard Performance
+* 35% Faster Report Delivery
+* 15+ Dashboards Built
+
+Background:
+
+Animated particle system representing data flow.
+
+Headline:
+
+RAGIL IMMANUVEL
+
+Subheadline:
+
+Data Analyst | Business Intelligence Professional | Business Analyst | AI Solutions Builder
+
+CTA Buttons:
+
+* Explore My Work
+* View Resume
+* Ask Ragil AI
+
+Smooth camera movement.
+
+Premium visual experience.
+
+---
+
+# ABOUT SECTION
+
+Do NOT create a boring biography.
+
+Create a visual journey.
+
+Title:
+
+The Story Behind the Data
+
+Show:
+
+* Engineering Background
+* Analytics Journey
+* Healthcare Analytics Experience
+* Business Intelligence Work
+* Automation Projects
+* AI Solutions Development
+
+Present this as an interactive timeline.
+
+---
+
+# ANALYTICS IMPACT SECTION
+
+Create animated metric cards.
+
+Display:
+
+* 25% Efficiency Improvement
+* 80% Reporting Automation
+* 50% Faster Dashboard Refresh
+* 15+ Dashboards Developed
+* 10+ Automated Solutions
+* Thousands of Records Processed Daily
+
+Each card should animate when visible.
+
+---
+
+# PROJECT EXPERIENCE CENTER
+
+Create floating 3D project cards.
+
+Each project expands into a consulting-style case study.
+
+Projects:
+
+1. Executive Sales Performance Dashboard
+2. Customer Experience & NPS Management Platform
+3. AI-Powered CCTV Analytics
+4. Digital Marketing & Call Centre Dashboard
+5. Attendance & Productivity Analytics
+6. Executive Financial & P&L Analytics Platform
+7. Healthcare Operations Intelligence Dashboard
+8. Business Process Automation Suite
+
+Each project must include:
+
+* Business Problem
+* Stakeholders
+* Solution
+* Architecture
+* Dashboard Screenshots Placeholder
+* KPIs
+* Business Impact
+* Technologies Used
+
+Create a premium storytelling experience.
+
+---
+
+# SKILLS CONSTELLATION
+
+Create a 3D orbiting skill system.
+
+Central Core:
+
+DATA INTELLIGENCE
+
+Orbiting Nodes:
+
+Analytics:
+
+* SQL
+* Power BI
+* Tableau
+* Excel
+
+Programming:
+
+* Python
+* FastAPI
+* Pandas
+* NumPy
+
+Databases:
+
+* SQL Server
+* PostgreSQL
+* MySQL
+
+AI:
+
+* YOLO
+* OpenCV
+* TensorFlow
+
+Cloud:
+
+* Databricks
+* Azure
+* PySpark
+
+When hovered:
+
+Show experience, projects, and use cases.
+
+---
+
+# BUSINESS ANALYST SECTION
+
+Create a dedicated section.
+
+Title:
+
+Business Meets Technology
+
+Show capabilities:
+
+* Stakeholder Management
+* Requirement Gathering
+* Process Mapping
+* Root Cause Analysis
+* KPI Design
+* UAT Testing
+* SOP Documentation
+* Process Improvement
+
+Show these as consulting framework cards.
+
+---
+
+# CURRENTLY BUILDING SECTION
+
+Title:
+
+Currently Exploring
+
+Create a futuristic roadmap.
+
+Topics:
+
+* Azure Data Engineering
+* Databricks
+* AI Agents
+* LLM Applications
+* Advanced Business Analytics
+* Decision Intelligence
+* Agentic AI
+
+Show progress visually.
+
+Make this section look like an innovation lab.
+
+---
+
+# ASK RAGIL AI
+
+This should be the most memorable feature.
+
+Create an AI assistant trained on:
+
+* Resume
+* Projects
+* Skills
+* Certifications
+* Career History
+
+Suggested Questions:
+
+* Tell me about Ragil
+* Show SQL projects
+* What business problems has he solved?
+* What healthcare experience does he have?
+* Why should we hire Ragil?
+* What AI solutions has he built?
+
+Design:
+
+Modern AI interface.
+
+Looks like:
+
+* ChatGPT
+* Claude
+* Perplexity
+
+Not a simple chat box.
+
+Should feel like a premium AI operating system.
+
+Use Replit AI integration.
+
+No API key configuration required.
+
+---
+
+# EXPERIENCE TIMELINE
+
+Neuberg Diagnostics
+
+Data Analyst Intern
+May 2024 – November 2024
+
+Junior Data Analyst
+December 2024 – April 2026
+
+Show:
+
+* Key achievements
+* Metrics
+* Business impact
+
+Create an interactive timeline.
+
+---
+
+# CERTIFICATIONS
+
+Create premium certification cards.
+
+Include:
+
+* IBM Data Science Methodology
+* IBM SQL & Relational Databases
+* IBM Python for Data Science
+* JP Morgan Excel Skills Simulation
+* Cloud Computing Essentials
+* ISO 31000 Risk Management
+
+---
+
+# CONTACT SECTION
+
+Create a powerful closing section.
+
+Headline:
+
+Let's Build Something Data-Driven
+
+Display:
+
+* Email
+* LinkedIn
+* GitHub
+* Resume Download
+
+Include a strong recruiter-focused call-to-action.
+
+---
+
+# CRITICAL DESIGN RULES
+
+DO NOT create:
+
+* Generic cards
+* Generic dark portfolio
+* Generic glassmorphism template
+* Typical developer portfolio
+* Basic landing page
+
+DO create:
+
+* Premium interactions
+* Cinematic 3D experiences
+* Smooth scrolling
+* Interactive storytelling
+* Professional visual hierarchy
+* Enterprise-grade presentation
+
+The website should feel like a product built by a top-tier startup.
+
+When a founder, recruiter, CTO, or hiring manager visits the site, they should immediately think:
+
+"This person is far beyond a typical Data Analyst."
