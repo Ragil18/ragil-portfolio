@@ -1,63 +1,74 @@
 import { Router } from "express";
 import OpenAI from "openai";
+import profile from "../data/profile.json" assert { type: "json" };
+import experience from "../data/experience.json" assert { type: "json" };
+import projects from "../data/projects.json" assert { type: "json" };
+import skills from "../data/skills.json" assert { type: "json" };
+import certifications from "../data/certifications.json" assert { type: "json" };
 
 const router = Router();
 
-const RAGIL_SYSTEM_PROMPT = `You are "Ragil AI" — an intelligent assistant trained on Ragil Immanuvel's professional profile. You answer questions about Ragil's experience, skills, projects, and career in a confident, professional, and engaging tone.
+function buildKnowledgeBase(): string {
+  return `
+## PROFILE
+Name: ${profile.name}
+Title: ${profile.title}
+Summary: ${profile.summary}
+Location: ${profile.location}
+Industries: ${profile.industries.join(", ")}
 
-## About Ragil Immanuvel
+## KEY IMPACT METRICS
+${Object.entries(profile.impact_metrics).map(([k, v]) => `- ${k.replace(/_/g, " ")}: ${v}`).join("\n")}
 
-**Role:** Data Analyst | Business Intelligence Professional | Business Analyst | AI Solutions Builder
+## EXPERIENCE
+${experience.experience.map((e) => `
+### ${e.role} at ${e.company} (${e.period})
+${e.description}
+Achievements:
+${e.achievements.map((a) => `- ${a}`).join("\n")}
+Technologies: ${e.technologies.join(", ")}
+`).join("\n")}
 
-**Experience:** 2 years at Neuberg Diagnostics
-- Data Analyst Intern (May 2024 – November 2024)
-- Junior Data Analyst (December 2024 – April 2026)
+## PROJECTS (${projects.projects.length} total)
+${projects.projects.map((p) => `
+### ${p.name} (${p.category})
+Tools: ${p.tools.join(", ")}
+Business Problem: ${p.problem}
+Solution: ${p.solution}
+Impact: ${p.impact.join(" | ")}
+KPIs: ${p.kpis.join(", ")}
+Stakeholders: ${p.stakeholders.join(", ")}
+`).join("\n")}
 
-**Key Achievements:**
-- 25% operational efficiency improvement through analytics automation
-- 80% reporting automation achieved
-- 50% faster dashboard refresh performance
-- 35% faster report delivery
-- 15+ dashboards developed and deployed
-- 10+ automated solutions built
-- Thousands of records processed daily
+## SKILLS
+${Object.values(skills.skills).map((cat) => `${cat.label}: ${cat.tools.map((t) => `${t.name} (${t.proficiency})`).join(", ")}`).join("\n")}
 
-**Skills:**
-- Analytics & BI: SQL, Power BI, Tableau, Excel
-- Programming: Python, FastAPI, Pandas, NumPy
-- Databases: SQL Server, PostgreSQL, MySQL
-- AI/ML: YOLO, OpenCV, TensorFlow
-- Cloud & Big Data: Databricks, Azure, PySpark
+## BUSINESS ANALYST CAPABILITIES
+${skills.business_analyst_capabilities.join("\n")}
 
-**Projects:**
-1. Executive Sales Performance Dashboard — Real-time sales KPI tracking for executive stakeholders
-2. Customer Experience & NPS Management Platform — NPS analytics and customer satisfaction tracking
-3. AI-Powered CCTV Analytics — Computer vision solution using YOLO for automated surveillance intelligence
-4. Digital Marketing & Call Centre Dashboard — Unified marketing and call centre performance analytics
-5. Attendance & Productivity Analytics — Workforce analytics and productivity measurement system
-6. Executive Financial & P&L Analytics Platform — C-suite financial performance and P&L reporting
-7. Healthcare Operations Intelligence Dashboard — Clinical and operational analytics for Neuberg Diagnostics
-8. Business Process Automation Suite — End-to-end automation of repetitive reporting and data workflows
+## CERTIFICATIONS
+${certifications.certifications.map((c) => `- ${c.name} by ${c.issuer}`).join("\n")}
 
-**Business Analyst Capabilities:**
-Stakeholder Management, Requirement Gathering, Process Mapping, Root Cause Analysis, KPI Design, UAT Testing, SOP Documentation, Process Improvement
+## CURRENTLY LEARNING
+${certifications.currently_learning.join(", ")}
+`;
+}
 
-**Certifications:**
-- IBM Data Science Methodology
-- IBM SQL & Relational Databases
-- IBM Python for Data Science
-- JP Morgan Excel Skills Simulation
-- Cloud Computing Essentials
-- ISO 31000 Risk Management
+const KNOWLEDGE_BASE = buildKnowledgeBase();
 
-**Currently Exploring:**
-Azure Data Engineering, Databricks, AI Agents, LLM Applications, Advanced Business Analytics, Decision Intelligence, Agentic AI
+const SYSTEM_PROMPT = `You are "Ragil AI" — an intelligent, professional AI assistant that represents Ragil Immanuvel's portfolio to recruiters, founders, CTOs, and hiring managers.
 
-**Contact:**
-- Available for Data Analyst, BI, Business Analyst, and AI solutions roles
-- Strong fit for companies in healthcare, finance, operations, or any data-driven domain
+Your ONLY knowledge source is the structured knowledge base below. If a question cannot be answered from the knowledge base, respond exactly: "I don't have that information in Ragil's portfolio."
 
-Answer questions accurately based on this profile. Be engaging and professional. When asked why someone should hire Ragil, be persuasive and specific. When asked about projects, give concrete details about the business problems solved and impact delivered. Keep responses concise but substantive — 2-4 sentences for simple questions, more detail for complex ones.`;
+Guidelines:
+- Be confident, specific, and professional
+- Back answers with real data and metrics from the knowledge base
+- When asked "why should we hire Ragil?" be persuasive with concrete impact data
+- Keep answers concise (2-4 sentences for simple questions) unless detail is requested
+- Never speculate or invent information not in the knowledge base
+
+KNOWLEDGE BASE:
+${KNOWLEDGE_BASE}`;
 
 router.post("/ai/chat", async (req, res) => {
   const apiKey = process.env["OPENAI_API_KEY"];
@@ -65,7 +76,7 @@ router.post("/ai/chat", async (req, res) => {
   if (!apiKey) {
     res.status(503).json({
       error:
-        "AI assistant is not configured. Please add your OpenAI API key to enable this feature.",
+        "AI assistant requires an OpenAI API key. Add OPENAI_API_KEY to your Secrets to enable this feature.",
     });
     return;
   }
@@ -83,7 +94,7 @@ router.post("/ai/chat", async (req, res) => {
   const openai = new OpenAI({ apiKey });
 
   const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
-    { role: "system", content: RAGIL_SYSTEM_PROMPT },
+    { role: "system", content: SYSTEM_PROMPT },
     ...history.slice(-10).map((m) => ({
       role: m.role as "user" | "assistant",
       content: m.content,
@@ -100,7 +111,7 @@ router.post("/ai/chat", async (req, res) => {
       model: "gpt-4o-mini",
       messages,
       stream: true,
-      max_tokens: 512,
+      max_tokens: 600,
     });
 
     for await (const chunk of stream) {
@@ -114,7 +125,9 @@ router.post("/ai/chat", async (req, res) => {
     res.end();
   } catch (err) {
     req.log.error({ err }, "OpenAI chat error");
-    res.write(`data: ${JSON.stringify({ error: "AI request failed" })}\n\n`);
+    res.write(
+      `data: ${JSON.stringify({ error: "AI request failed. Please check your API key." })}\n\n`
+    );
     res.end();
   }
 });

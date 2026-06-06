@@ -1,0 +1,3 @@
+- [React 19 + Three.js](react19-threejs.md) — @react-three/fiber v8 breaks with React 19; use raw Three.js or pure CSS/SVG instead.
+- [Replit WebGL](replit-webgl.md) — WebGL is unavailable in Replit preview sandbox; use Canvas 2D or SVG for graphics.
+- [Portfolio AI route](portfolio-ai-route.md) — Data files must be statically imported (not readFileSync) to survive esbuild bundling.
