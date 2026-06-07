@@ -1,11 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import { GlobeScene } from "@/components/GlobeScene";
 import { SkillsOrbit } from "@/components/SkillsOrbit";
 import { AiChat } from "@/components/AiChat";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Terminal, Activity, Code, Database, BrainCircuit, Download, Mail, Linkedin } from "lucide-react";
+import { ArrowRight, Terminal, Activity, Code, Database, BrainCircuit, Download, Mail, Linkedin, Check, Copy } from "lucide-react";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
 
 const RESUME_URL = "/resume.pdf";
@@ -62,7 +62,30 @@ function MetricCounter({ value, label, suffix = "" }: { value: number, label: st
 }
 
 
+function useMailClick() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMailClick = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    // Try to open mail client (works on deployed site / real browsers)
+    try {
+      (window.top ?? window).location.href = MAILTO;
+    } catch {
+      // iframe may block — fall through to clipboard
+    }
+    // Always copy email to clipboard as a reliable fallback
+    navigator.clipboard.writeText(EMAIL).catch(() => {});
+    setCopied(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), 2500);
+  };
+
+  return { copied, handleMailClick };
+}
+
 export default function Home() {
+  const { copied: emailCopied, handleMailClick } = useMailClick();
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
       <Navbar />
@@ -101,8 +124,8 @@ export default function Home() {
                   <Download className="w-4 h-4 mr-2" /> DOWNLOAD RESUME
                 </Button>
               </a>
-              <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/20 hover:bg-primary/5" onClick={() => window.open(MAILTO, "_blank")}>
-                <Mail className="w-4 h-4 mr-2" /> CONTACT ME
+              <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/20 hover:bg-primary/5 min-w-[160px]" onClick={handleMailClick}>
+                {emailCopied ? <><Check className="w-4 h-4 mr-2 text-emerald-400" /><span className="text-emerald-400">EMAIL COPIED!</span></> : <><Mail className="w-4 h-4 mr-2" /> CONTACT ME</>}
               </Button>
             </motion.div>
           </motion.div>
@@ -285,8 +308,8 @@ export default function Home() {
             Interested in analytics, business intelligence, automation, or AI-driven solutions? Let's connect.
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 px-10" onClick={() => window.open(MAILTO, "_blank")}>
-              LET'S TALK <Mail className="w-4 h-4 ml-2" />
+            <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 px-10 min-w-[200px]" onClick={handleMailClick}>
+              {emailCopied ? <><Check className="w-4 h-4 mr-2" /> EMAIL COPIED!</> : <>LET'S TALK <Mail className="w-4 h-4 ml-2" /></>}
             </Button>
           </motion.div>
         </div>
@@ -303,21 +326,21 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl">
             {/* Email */}
-            <motion.a
+            <motion.div
               variants={fadeUp}
-              href={MAILTO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300"
+              onClick={handleMailClick}
+              className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300 cursor-pointer"
             >
               <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Mail className="w-5 h-5 text-primary" />
+                {emailCopied ? <Check className="w-5 h-5 text-emerald-400" /> : <Mail className="w-5 h-5 text-primary" />}
               </div>
               <div>
                 <div className="font-mono text-xs text-muted-foreground tracking-widest mb-1">EMAIL</div>
-                <div className="font-mono text-sm text-primary break-all">{EMAIL}</div>
+                <div className="font-mono text-sm text-primary break-all">
+                  {emailCopied ? <span className="text-emerald-400">Copied to clipboard!</span> : EMAIL}
+                </div>
               </div>
-            </motion.a>
+            </motion.div>
 
             {/* LinkedIn */}
             <motion.a
@@ -375,14 +398,12 @@ export default function Home() {
               >
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
-              <a
-                href={MAILTO}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={handleMailClick}
                 className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
               >
-                <Mail className="w-4 h-4" /> Email
-              </a>
+                {emailCopied ? <><Check className="w-4 h-4 text-emerald-400" /><span className="text-emerald-400">Copied!</span></> : <><Mail className="w-4 h-4" /> Email</>}
+              </button>
               <a
                 href={RESUME_URL}
                 download="Ragil_Immanuvel_Resume.pdf"
