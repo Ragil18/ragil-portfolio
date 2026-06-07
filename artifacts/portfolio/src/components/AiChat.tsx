@@ -1,17 +1,72 @@
 import { useState, useEffect, useRef } from "react";
-import { Send, Terminal, Loader2, User } from "lucide-react";
+import { Send, Terminal, User, Cpu } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { ScrollArea } from "./ui/scroll-area";
 import { Card } from "./ui/card";
 import { cn } from "@/lib/utils";
+import { searchPortfolio } from "@/lib/portfolioSearch";
+
 type ChatMessage = { role: "user" | "assistant"; content: string };
+
+const SUGGESTIONS = [
+  "Tell me about Ragil",
+  "What projects has he built?",
+  "Why should I hire him?",
+  "What are his skills?",
+  "How do I contact Ragil?",
+  "Show his impact metrics",
+];
+
+function TypingDots() {
+  return (
+    <div className="flex items-center gap-1 px-1 py-1">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"
+          style={{ animationDelay: `${i * 0.15}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function MessageBubble({ msg }: { msg: ChatMessage }) {
+  const isUser = msg.role === "user";
+  return (
+    <div className={cn("flex gap-3", isUser ? "ml-auto flex-row-reverse max-w-[80%]" : "max-w-[92%]")}>
+      <div className="mt-1 flex-shrink-0">
+        {isUser ? (
+          <div className="w-7 h-7 rounded-full bg-secondary flex items-center justify-center border border-primary/20">
+            <User className="w-3.5 h-3.5 text-foreground" />
+          </div>
+        ) : (
+          <div className="w-7 h-7 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50">
+            <Cpu className="w-3.5 h-3.5 text-primary" />
+          </div>
+        )}
+      </div>
+      <div
+        className={cn(
+          "p-3 rounded-lg text-sm leading-relaxed whitespace-pre-wrap break-words",
+          isUser
+            ? "bg-secondary text-secondary-foreground rounded-tr-none"
+            : "bg-primary/10 text-foreground border border-primary/20 font-mono text-xs rounded-tl-none"
+        )}
+      >
+        {msg.content}
+      </div>
+    </div>
+  );
+}
 
 export function AiChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      content: "I am Ragil's AI assistant. Ask me anything about his experience, projects, or skills.",
+      content:
+        "RAGIL_OS // PORTFOLIO TERMINAL READY\n\nI'm Ragil's portfolio assistant. I run entirely offline — no API keys needed.\n\nAsk me about his experience, projects, skills, certifications, impact metrics, or how to get in touch.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -29,166 +84,106 @@ export function AiChat() {
     }
   }, [messages]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || isTyping) return;
+    const query = input.trim();
+    if (!query || isTyping) return;
 
-    const userMessage: ChatMessage = { role: "user", content: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const userMsg: ChatMessage = { role: "user", content: query };
+    setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setIsTyping(true);
 
-    // Add empty assistant message to append chunks to
-    setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
-
-    try {
-      const response = await fetch("/api/ai/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: userMessage.content,
-          history: messages,
-        }),
-      });
-
-      if (!response.ok || !response.body) {
-        throw new Error("Failed to send message");
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder("utf-8");
-      let done = false;
-
-      while (!done) {
-        const { value, done: readerDone } = await reader.read();
-        done = readerDone;
-        if (value) {
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split("\n").filter((line) => line.trim().startsWith("data: "));
-          
-          for (const line of lines) {
-            const dataStr = line.replace(/^data:\s*/, "");
-            if (dataStr === "[DONE]") {
-              continue;
-            }
-            try {
-              const data = JSON.parse(dataStr);
-              if (data.content) {
-                setMessages((prev) => {
-                  const newMessages = [...prev];
-                  const lastMessage = newMessages[newMessages.length - 1];
-                  lastMessage.content += data.content;
-                  return newMessages;
-                });
-              }
-            } catch (err) {
-              console.error("Failed to parse SSE data", err);
-            }
-          }
-        }
-      }
-    } catch (error) {
-      console.error(error);
-      setMessages((prev) => {
-        const newMessages = [...prev];
-        newMessages[newMessages.length - 1].content = "Connection to Command Center lost. Please try again.";
-        return newMessages;
-      });
-    } finally {
+    // Simulate a brief processing delay for a natural feel
+    setTimeout(() => {
+      const answer = searchPortfolio(query);
+      setMessages((prev) => [...prev, { role: "assistant", content: answer }]);
       setIsTyping(false);
-    }
+    }, 320);
   };
 
-  const suggestions = [
-    "Tell me about Ragil",
-    "Show SQL projects",
-    "What healthcare experience does he have?",
-  ];
+  const handleSuggestion = (s: string) => {
+    if (isTyping) return;
+    setInput("");
+    const userMsg: ChatMessage = { role: "user", content: s };
+    setMessages((prev) => [...prev, userMsg]);
+    setIsTyping(true);
+    setTimeout(() => {
+      const answer = searchPortfolio(s);
+      setMessages((prev) => [...prev, { role: "assistant", content: answer }]);
+      setIsTyping(false);
+    }, 320);
+  };
 
   return (
     <Card className="flex flex-col h-[600px] border-primary/20 bg-background/50 backdrop-blur-md rounded-xl overflow-hidden shadow-xl shadow-primary/5">
-      <div className="flex items-center gap-3 p-4 border-b border-primary/20 bg-primary/5">
-        <Terminal className="w-5 h-5 text-primary" />
-        <h3 className="font-mono font-bold text-sm tracking-wider text-primary">RAGIL_OS // TERMINAL</h3>
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-primary/20 bg-primary/5 shrink-0">
+        <div className="flex items-center gap-2">
+          <Terminal className="w-4 h-4 text-primary" />
+          <span className="font-mono font-bold text-xs tracking-wider text-primary">RAGIL_OS // PORTFOLIO TERMINAL</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="font-mono text-[10px] text-emerald-400 tracking-widest">OFFLINE · LIVE</span>
+        </div>
       </div>
-      
-      <ScrollArea className="flex-1 p-4">
+
+      {/* Messages */}
+      <ScrollArea className="flex-1 p-4 min-h-0">
         <div className="flex flex-col gap-4">
           {messages.map((msg, i) => (
-            <div
-              key={i}
-              className={cn(
-                "flex gap-3 max-w-[80%]",
-                msg.role === "user" ? "ml-auto flex-row-reverse" : ""
-              )}
-            >
-              <div className="mt-1 flex-shrink-0">
-                {msg.role === "user" ? (
-                  <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center border border-primary/20">
-                    <User className="w-4 h-4 text-foreground" />
-                  </div>
-                ) : (
-                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50">
-                    <Terminal className="w-4 h-4 text-primary" />
-                  </div>
-                )}
-              </div>
-              <div
-                className={cn(
-                  "p-3 rounded-lg text-sm",
-                  msg.role === "user"
-                    ? "bg-secondary text-secondary-foreground"
-                    : "bg-primary/10 text-primary-foreground border border-primary/20 font-mono"
-                )}
-              >
-                {msg.content}
-              </div>
-            </div>
+            <MessageBubble key={i} msg={msg} />
           ))}
-          {isTyping && messages[messages.length - 1].content === "" && (
-            <div className="flex gap-3 max-w-[80%]">
+
+          {isTyping && (
+            <div className="flex gap-3 max-w-[92%]">
               <div className="mt-1 flex-shrink-0">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50">
-                  <Terminal className="w-4 h-4 text-primary" />
+                <div className="w-7 h-7 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50">
+                  <Cpu className="w-3.5 h-3.5 text-primary" />
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 flex items-center">
-                <Loader2 className="w-4 h-4 text-primary animate-spin" />
+              <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 rounded-tl-none">
+                <TypingDots />
               </div>
             </div>
           )}
+
           <div ref={scrollRef} />
         </div>
       </ScrollArea>
 
-      <div className="p-4 border-t border-primary/20 bg-background/80">
-        <div className="flex flex-wrap gap-2 mb-3">
-          {suggestions.map((s) => (
+      {/* Suggestions */}
+      <div className="px-4 pt-3 pb-2 border-t border-primary/10 shrink-0">
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {SUGGESTIONS.map((s) => (
             <button
               key={s}
-              onClick={() => setInput(s)}
-              className="text-xs font-mono px-2 py-1 rounded border border-primary/30 text-primary/70 hover:text-primary hover:bg-primary/10 transition-colors"
+              onClick={() => handleSuggestion(s)}
+              disabled={isTyping}
+              className="text-[10px] font-mono px-2 py-1 rounded border border-primary/25 text-primary/60 hover:text-primary hover:bg-primary/10 hover:border-primary/50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               &gt; {s}
             </button>
           ))}
         </div>
+
+        {/* Input */}
         <form onSubmit={handleSubmit} className="flex gap-2">
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Enter query..."
-            className="font-mono bg-background/50 border-primary/30 focus-visible:ring-primary/50"
+            placeholder="Ask about experience, projects, skills..."
+            className="font-mono text-xs bg-background/50 border-primary/30 focus-visible:ring-primary/50 h-9"
             disabled={isTyping}
           />
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
+            size="sm"
             disabled={isTyping || !input.trim()}
-            className="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/50 font-mono"
+            className="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/50 font-mono text-xs px-3 h-9 shrink-0"
           >
-            <Send className="w-4 h-4 mr-2" />
+            <Send className="w-3.5 h-3.5 mr-1.5" />
             EXEC
           </Button>
         </form>

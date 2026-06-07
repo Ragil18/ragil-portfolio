@@ -101,11 +101,9 @@ export default function Home() {
                   <Download className="w-4 h-4 mr-2" /> DOWNLOAD RESUME
                 </Button>
               </a>
-              <a href={MAILTO}>
-                <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/20 hover:bg-primary/5">
-                  <Mail className="w-4 h-4 mr-2" /> CONTACT ME
-                </Button>
-              </a>
+              <Button size="lg" variant="outline" className="font-mono tracking-wider border-primary/20 hover:bg-primary/5" onClick={() => window.open(MAILTO, "_blank")}>
+                <Mail className="w-4 h-4 mr-2" /> CONTACT ME
+              </Button>
             </motion.div>
           </motion.div>
 
@@ -287,11 +285,9 @@ export default function Home() {
             Interested in analytics, business intelligence, automation, or AI-driven solutions? Let's connect.
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
-            <a href={MAILTO}>
-              <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 px-10">
-                LET'S TALK <Mail className="w-4 h-4 ml-2" />
-              </Button>
-            </a>
+            <Button size="lg" className="font-mono font-bold tracking-widest bg-primary text-primary-foreground hover:bg-primary/90 px-10" onClick={() => window.open(MAILTO, "_blank")}>
+              LET'S TALK <Mail className="w-4 h-4 ml-2" />
+            </Button>
           </motion.div>
         </div>
       </AnimatedSection>
@@ -310,6 +306,8 @@ export default function Home() {
             <motion.a
               variants={fadeUp}
               href={MAILTO}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex flex-col gap-3 p-6 rounded-xl border border-border/50 hover:border-primary/50 bg-card/50 hover:bg-primary/5 transition-all duration-300"
             >
               <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -379,6 +377,8 @@ export default function Home() {
               </a>
               <a
                 href={MAILTO}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
               >
                 <Mail className="w-4 h-4" /> Email
