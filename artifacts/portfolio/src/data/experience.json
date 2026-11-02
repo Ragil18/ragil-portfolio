@@ -1,38 +1,56 @@
 {
   "experience": [
     {
-      "company": "Neuberg Diagnostics",
-      "role": "Junior Data Analyst",
-      "period": "December 2024 – April 2026",
+      "company": "DAC Developers",
+      "industry": "Real Estate & Construction",
+      "role": "Senior AI Automations",
+      "period": "July 2026 – Present",
       "type": "Full-time",
-      "description": "Led the development of enterprise-grade BI dashboards, built automation pipelines, and delivered AI-powered analytics solutions across the diagnostics business.",
+      "description": "Architecting AI automation and operational intelligence systems for real estate operations — building custom WhatsApp booking pipelines, interactive executive availability & sales dashboards, and digital process workflows that eliminate manual paperwork.",
       "achievements": [
-        "Delivered 15+ Power BI and Tableau dashboards for executive and operational stakeholders",
-        "Reduced dashboard refresh time by 50% through query optimization and data modeling",
-        "Automated 80% of recurring reports, saving hundreds of analyst hours monthly",
-        "Built AI-powered CCTV analytics solution using YOLO and OpenCV for facility monitoring",
-        "Designed and implemented KPI frameworks aligned with organizational strategic goals",
-        "Led UAT sessions and gathered requirements from C-suite and department heads",
-        "Processed thousands of diagnostic records daily through automated ETL pipelines",
-        "Achieved 35% faster report delivery through process optimization and automation"
+        "Engineered a WhatsApp automation that captures real estate booking details posted in group chats and logs them directly into a centralized spreadsheet, eliminating manual data entry and improving record accuracy",
+        "Designed and deployed an interactive Power BI dashboard providing real-time visibility into unit availability, marketing channel attribution, and sales velocity for faster, better-informed executive decisions",
+        "Digitalized the site inspection form, replacing paper-based processes with a structured digital workflow for consistent and accurate field data capture",
+        "Digitalized the customer booking form, streamlining buyer onboarding intake and significantly reducing manual paperwork",
+        "Developed a meeting hall booking portal, simplifying scheduling and optimizing collaborative space management across project teams"
       ],
-      "technologies": ["Python", "Power BI", "SQL", "FastAPI", "Pandas", "NumPy", "TensorFlow", "YOLO", "OpenCV", "PostgreSQL", "SQL Server"]
+      "technologies": ["WhatsApp Automation", "Power BI", "Python", "FastAPI", "Workflow Automation", "SQL", "Google Sheets API", "Postman", "Process Automation"]
     },
     {
       "company": "Neuberg Diagnostics",
+      "industry": "Healthcare & Diagnostics",
+      "role": "Junior Data Analyst",
+      "period": "December 2024 – March 2026",
+      "type": "Full-time",
+      "description": "Delivered enterprise BI semantic models, operational SQL automations, and AI-powered computer vision and feedback analytics across regional diagnostic networks.",
+      "achievements": [
+        "Developed regional, center-wise, and city-wise performance dashboards on a unified semantic model, with automated subscription alerts for business unit heads",
+        "Automated sales performance, attendance, revenue analysis, P&L summaries, and productivity reports using SQL, improving operational efficiency by 10%",
+        "Executed ETL workflows between production and backup servers, strengthening system efficiency and data reliability",
+        "Built an end-to-end Net Promoter Score (NPS) feedback and action management portal using Python and MS SQL, incorporating Root Cause Analysis (RCA), CAPA tracking, and SLA monitoring",
+        "Developed BI dashboards for NPS KPIs in Zoho Analytics, enabling Customer Experience teams to track detractors and improve customer satisfaction",
+        "Created AI-powered CCTV analytics solutions using Python, YOLO, OpenCV, and Machine Learning, with real-time integration into Tableau for operational monitoring, lifting overall efficiency by 25%",
+        "Designed an integrated Digital Marketing and Call Centre dashboard in Power BI, reducing abandoned calls to below 15% and driving an 8% month-over-month growth in digital revenue"
+      ],
+      "technologies": ["Power BI", "Python", "MS SQL", "Tableau", "Zoho Analytics", "YOLO (Ultralytics)", "OpenCV", "FastAPI", "Pandas", "NumPy", "TensorFlow"]
+    },
+    {
+      "company": "Neuberg Diagnostics",
+      "industry": "Healthcare & Diagnostics",
       "role": "Data Analyst Intern",
       "period": "May 2024 – November 2024",
       "type": "Internship",
-      "description": "Began analytics journey at one of India's leading diagnostics chains — built foundational dashboards, conducted data analysis, and contributed to business intelligence initiatives.",
+      "description": "Accelerated reporting cycles, optimized multi-department data models, and automated core business operations across the healthcare network.",
       "achievements": [
-        "Built first set of operational dashboards tracking lab throughput and patient volumes",
-        "Conducted root cause analysis on reporting inefficiencies, identifying 25% efficiency improvement opportunities",
-        "Supported requirement gathering sessions with department managers",
-        "Wrote complex SQL queries for ad-hoc analytical requests",
-        "Contributed to SOP documentation for data workflows",
-        "Learned healthcare data standards and diagnostics domain knowledge"
+        "Rolled out Power BI dashboards across multiple departments, automating report distribution and reducing delivery timelines by 35%",
+        "Optimized data models, improving report refresh performance by 50%",
+        "Refined advanced SQL queries to analyze large datasets, uncovering trends and actionable insights for operational and strategic decisions",
+        "Automated weekly Management Information System (MIS) reporting using Power BI, eliminating approximately 10 hours of manual work per week",
+        "Maintained daily and weekly Turnaround Time (TAT) dashboards in Power BI, ensuring high data accuracy and reliable refresh cycles",
+        "Performed backend data validation and feature testing during system updates, collaborating with developers to ensure smooth rollouts of the Neu5R app",
+        "Authored documentation and SOPs for reporting workflows, standardizing processes across the reporting team"
       ],
-      "technologies": ["SQL", "Excel", "Python", "Power BI", "Tableau"]
+      "technologies": ["Power BI", "MS SQL", "Excel (Power Query)", "Python", "Tableau", "Neu5R App Testing"]
     }
   ]
 }

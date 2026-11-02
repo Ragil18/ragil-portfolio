@@ -1,15 +1,21 @@
 {
-  "name": "Ragil Immanuvel",
-  "title": "Data Analyst | Business Intelligence Professional | Business Analyst | AI Solutions Builder",
-  "summary": "A results-driven data professional with 2 years of experience at Neuberg Diagnostics, transforming complex healthcare and business data into actionable intelligence. Ragil bridges the gap between raw data and business decisions — building dashboards executives actually use, automating processes that used to take hours, and developing AI solutions that change how organizations operate. He does not just analyze data; he designs systems that make data work for the business.",
+  "name": "Ragil Immanuvel PD",
+  "title": "Senior AI Automation Engineer | Real Estate & PropTech AI | Data & BI Solutions",
+  "summary": "Data Analyst and AI Automation professional with 2+ years of experience delivering data-driven business intelligence solutions, automating complex workflows, and implementing AI-powered analytics. Currently serving as Senior AI Automations at DAC Developers, with prior analytics tenure at Neuberg Diagnostics. Expertise in SQL, Power BI, Advanced Excel, and Python to transform complex datasets into actionable insights that improve operational efficiency and support strategic decisions.",
   "email": "ragilimmanuvel@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/",
+  "linkedin": "https://www.linkedin.com/in/ragilimmanuvel/",
   "location": "Chennai, India",
   "phone": "9345741472",
-  "industries": ["Healthcare", "Diagnostics", "Business Intelligence", "Analytics"],
-  "contact_response": "You can reach Ragil via email at ragilimmanuvel@gmail.com or connect with him on LinkedIn at https://www.linkedin.com/in/ragil-immanuvel-p-d-a88533200/. You can also download his resume directly from his portfolio.",
+  "industries": ["Real Estate & Construction (Current)", "Healthcare & Diagnostics", "Enterprise AI & Automation", "Business Intelligence", "Operational Analytics"],
+  "education": {
+    "degree": "B.E. Computer Science and Engineering",
+    "institution": "Rajalakshmi Institute of Technology",
+    "period": "09/2020 – 05/2024",
+    "location": "Chennai, India"
+  },
+  "contact_response": "You can reach Ragil via email at ragilimmanuvel@gmail.com or connect with him on LinkedIn at https://www.linkedin.com/in/ragilimmanuvel/. You can also download his resume directly from his portfolio.",
   "impact_metrics": {
-    "years_experience": 2,
+    "years_experience": 2.5,
     "efficiency_improvement": "25%",
     "reporting_automation": "80%",
     "dashboard_refresh_improvement": "50%",
