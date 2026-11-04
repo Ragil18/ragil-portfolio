@@ -95,6 +95,15 @@ function useMailClick() {
 export default function Home() {
   const { copied: emailCopied, handleMailClick } = useMailClick();
   const expStats = getDynamicExperience();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+    }
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
       <Navbar />

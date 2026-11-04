@@ -92,16 +92,13 @@ export function AiChat({ initialQuery }: { initialQuery?: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const chatContextRef = useRef<ChatContext>({});
   const { toast } = useToast();
-  const isInitialMount = useRef(true);
-
-  // Scroll to bottom on new message (skipping initial mount so page opens at top)
+  // Scroll to bottom of internal chat viewport ONLY (never scrolls the browser window)
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
     if (scrollRef.current) {
-      scrollRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const viewport = scrollRef.current.closest("[data-radix-scroll-area-viewport]") as HTMLElement | null;
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
     }
   }, [messages, isTyping]);
 
