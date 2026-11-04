@@ -1,34 +1,34 @@
 {
   "certifications": [
     {
-      "name": "IBM Data Science Methodology",
+      "name": "Data Science Methodology",
       "issuer": "IBM",
       "description": "Covers structured approach to data science projects including CRISP-DM methodology, problem formulation, and analytical workflows."
     },
     {
-      "name": "IBM SQL & Relational Databases",
+      "name": "SQL and Relational Databases",
       "issuer": "IBM",
-      "description": "Advanced SQL querying, relational database design, and data manipulation with industry-standard tools."
+      "description": "Advanced SQL querying, relational database design, and data manipulation with industry-standard relational database engines."
     },
     {
-      "name": "IBM Python for Data Science",
+      "name": "Python for Data Science",
       "issuer": "IBM",
-      "description": "Python programming fundamentals for data science including data analysis with Pandas, NumPy, and visualization libraries."
+      "description": "Python programming fundamentals for data science including data analysis with Pandas, NumPy, and statistical visualization."
     },
     {
-      "name": "JP Morgan Excel Skills Simulation",
-      "issuer": "JP Morgan Chase",
-      "description": "Financial modelling and advanced Excel skills in a real-world investment banking simulation environment."
+      "name": "Excel Skills Job Simulation",
+      "issuer": "JPMorgan",
+      "description": "Financial modeling, advanced Excel analytical functions, and data-driven insights in an enterprise banking simulation."
     },
     {
       "name": "Cloud Computing Essentials",
-      "issuer": "Cloud Academy",
-      "description": "Core cloud computing concepts, service models (IaaS, PaaS, SaaS), and deployment strategies."
+      "issuer": "Naan Mudhalvan",
+      "description": "Core cloud computing concepts, infrastructure architecture, service models (IaaS, PaaS, SaaS), and cloud deployment strategies."
     },
     {
-      "name": "ISO 31000 Risk Management",
-      "issuer": "International Organization for Standardization",
-      "description": "Risk management framework, principles, and guidelines for enterprise risk assessment and mitigation."
+      "name": "Certified Risk Management FMEA ISO 31000 Expert",
+      "issuer": "Udemy",
+      "description": "Enterprise risk assessment, Failure Mode and Effects Analysis (FMEA), principles, and mitigation strategies aligned with ISO 31000."
     }
   ],
   "currently_learning": [
@@ -36,7 +36,6 @@
     "Databricks Advanced Analytics",
     "AI Agents & Agentic AI",
     "LLM Applications & Prompt Engineering",
-    "Advanced Business Analytics",
     "Decision Intelligence",
     "MLOps & Model Deployment"
   ]

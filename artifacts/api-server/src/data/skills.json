@@ -1,56 +1,54 @@
 {
   "skills": {
     "analytics_and_bi": {
-      "label": "Analytics & BI",
+      "label": "Analytics & Visualization",
       "tools": [
-        { "name": "SQL", "proficiency": "Expert", "description": "Advanced querying, optimization, stored procedures, complex joins, window functions. Used daily for ad-hoc analysis and ETL." },
-        { "name": "Power BI", "proficiency": "Expert", "description": "DAX, complex data models, row-level security, custom visuals, real-time dashboards, report subscriptions." },
-        { "name": "Tableau", "proficiency": "Proficient", "description": "Interactive visualizations, calculated fields, dashboard actions, data blending." },
-        { "name": "Excel", "proficiency": "Expert", "description": "Advanced formulas, pivot tables, Power Query, VBA automation, financial modeling." }
+        { "name": "SQL (MS SQL & MySQL)", "proficiency": "Expert", "description": "Complex queries, window functions, query optimization, stored procedures, and production ETL workflows." },
+        { "name": "Power BI", "proficiency": "Expert", "description": "DAX modeling, star-schema data marts, incremental refresh, row-level security (RLS), and automated subscription alerts." },
+        { "name": "Tableau", "proficiency": "Proficient", "description": "Interactive operational visualizations, calculated fields, and real-time computer vision monitoring dashboards." },
+        { "name": "Zoho Analytics", "proficiency": "Proficient", "description": "Custom KPI dashboards for Customer Experience teams tracking NPS, detractors, and satisfaction metrics." },
+        { "name": "Excel & Power Query", "proficiency": "Expert", "description": "Advanced formulas, financial modeling, automated Power Query transformation pipelines, and pivot reporting." },
+        { "name": "Pandas & NumPy", "proficiency": "Proficient", "description": "High-performance data manipulation, exploratory data analysis, and numerical processing." },
+        { "name": "Matplotlib", "proficiency": "Proficient", "description": "Statistical visualization, distribution analysis, and trend reporting." }
       ]
     },
-    "programming": {
-      "label": "Programming",
+    "automation_and_apis": {
+      "label": "API Integration & Automation",
       "tools": [
-        { "name": "Python", "proficiency": "Proficient", "description": "Data analysis, automation, ETL pipelines, API development, machine learning." },
-        { "name": "FastAPI", "proficiency": "Proficient", "description": "RESTful API development for serving analytics data and AI model outputs." },
-        { "name": "Pandas", "proficiency": "Proficient", "description": "Data manipulation, cleaning, transformation, and analysis at scale." },
-        { "name": "NumPy", "proficiency": "Proficient", "description": "Numerical computing and data processing support for analytics workflows." }
+        { "name": "WhatsApp Automation", "proficiency": "Expert", "description": "Capturing real-time real estate booking records from sales group chats into centralized spreadsheets automatically." },
+        { "name": "FastAPI", "proficiency": "Proficient", "description": "High-throughput asynchronous REST APIs for serving machine learning models and operational endpoints." },
+        { "name": "Python Requests & Postman", "proficiency": "Proficient", "description": "API testing, webhook integrations, third-party CRM/ERP connectors, and payload validation." },
+        { "name": "Workflow Automation", "proficiency": "Expert", "description": "Automating end-to-end business workflows, digital form capture, and recurring MIS report pipelines." }
       ]
     },
-    "databases": {
-      "label": "Databases",
+    "ai_and_vision": {
+      "label": "AI & Computer Vision",
       "tools": [
-        { "name": "SQL Server", "proficiency": "Expert", "description": "Database design, query optimization, SSRS, stored procedures, enterprise data management." },
-        { "name": "PostgreSQL", "proficiency": "Proficient", "description": "Relational database management, complex analytics queries, performance tuning." },
-        { "name": "MySQL", "proficiency": "Proficient", "description": "Database operations, query optimization, data modeling." }
+        { "name": "YOLO & Ultralytics", "proficiency": "Proficient", "description": "Real-time object detection and anomaly boundary localization for surveillance and site monitoring." },
+        { "name": "OpenCV", "proficiency": "Proficient", "description": "Real-time video frame processing, image transformation, and low-latency computer vision pipelines." },
+        { "name": "TensorFlow", "proficiency": "Intermediate", "description": "Deep learning architectures and computer vision model training and evaluation." },
+        { "name": "Predictive Analytics & Streamlit", "proficiency": "Proficient", "description": "Trend analysis, forecasting models, and interactive analytical web applications built with Streamlit." }
       ]
     },
-    "ai_and_ml": {
-      "label": "AI & Machine Learning",
+    "databases_and_tools": {
+      "label": "Databases & Platforms",
       "tools": [
-        { "name": "YOLO", "proficiency": "Proficient", "description": "Real-time object detection for CCTV analytics project — detected people, vehicles, and anomalies." },
-        { "name": "OpenCV", "proficiency": "Proficient", "description": "Computer vision pipelines for image and video processing in AI-powered surveillance." },
-        { "name": "TensorFlow", "proficiency": "Intermediate", "description": "Deep learning model development and deployment for analytics applications." }
-      ]
-    },
-    "cloud_and_big_data": {
-      "label": "Cloud & Big Data",
-      "tools": [
-        { "name": "Databricks", "proficiency": "Intermediate", "description": "Unified analytics platform for big data processing — currently deepening expertise." },
-        { "name": "Azure", "proficiency": "Intermediate", "description": "Azure Data Services, cloud analytics, data engineering — actively expanding skills." },
-        { "name": "PySpark", "proficiency": "Intermediate", "description": "Distributed data processing for large-scale analytics workloads." }
+        { "name": "MS SQL Server", "proficiency": "Expert", "description": "Enterprise database administration, ETL data pipelines between production and backup servers, and T-SQL." },
+        { "name": "PostgreSQL & MySQL", "proficiency": "Proficient", "description": "Relational data structures, analytical queries, and schema optimization." },
+        { "name": "Azure Data Studio", "proficiency": "Proficient", "description": "Modern cross-platform data management, notebook-driven SQL analysis, and cloud query execution." },
+        { "name": "PySpark & Databricks", "proficiency": "Intermediate", "description": "Distributed data processing and big data pipelines for analytics scale." },
+        { "name": "Git & JIRA", "proficiency": "Proficient", "description": "Version control, agile sprint tracking, ticket management, and collaborative code review." },
+        { "name": "VS Code & Jupyter Notebook", "proficiency": "Expert", "description": "Daily development environments for rapid prototyping, data science exploration, and production scripting." }
       ]
     }
   },
   "business_analyst_capabilities": [
-    "Stakeholder Management — engaging C-suite to frontline teams to align on requirements and outcomes",
-    "Requirement Gathering — structured elicitation through interviews, workshops, and documentation",
-    "Process Mapping — as-is and to-be process documentation using industry frameworks",
-    "Root Cause Analysis — 5-Why, fishbone diagrams, data-driven problem identification",
-    "KPI Design — defining meaningful metrics aligned to business objectives and strategy",
-    "UAT Testing — designing test scripts, managing user acceptance testing cycles",
-    "SOP Documentation — creating clear standard operating procedures for data and analytics workflows",
-    "Process Improvement — identifying inefficiencies and designing optimized workflows"
+    "Root Cause Analysis (RCA) & CAPA Tracking — structured defect mitigation and SLA monitoring for feedback systems",
+    "Stakeholder Alignment — engaging C-suite, VP of Sales, and department heads to align requirements with KPIs",
+    "Unified Semantic Modeling — architecting scalable data models enabling automated reporting across regions and cities",
+    "Digital Process Transformation — replacing paper-based site inspections and booking forms with structured digital workflows",
+    "SOP & Technical Documentation — authoring standard operating procedures and documentation for reliable reporting workflows",
+    "UAT Testing & Backend Validation — validating data integrity and testing backend features during app updates (e.g. Neu5R)",
+    "MIS Reporting Automation — eliminating manual reporting overhead (~10 hours saved per week)"
   ]
 }
