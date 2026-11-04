@@ -375,7 +375,9 @@ export function SkillsOrbit() {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [viewMode, setViewMode] = useState<"constellation" | "matrix">("constellation");
+  const [viewMode, setViewMode] = useState<"constellation" | "matrix">(() => {
+    return typeof window !== "undefined" && window.innerWidth < 768 ? "matrix" : "constellation";
+  });
 
   // Currently active node
   const activeNode = useMemo(() => {

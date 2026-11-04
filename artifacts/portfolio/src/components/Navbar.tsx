@@ -127,30 +127,30 @@ export function Navbar() {
               {link.label}
             </button>
           ))}
-          <div className="flex gap-3 mt-2">
+          <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-border/40">
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/30 font-mono text-xs text-primary hover:bg-primary/10 transition-colors"
+              className="flex-1 min-w-[100px] flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-primary/30 font-mono text-xs text-primary hover:bg-primary/10 transition-colors"
             >
-              <Linkedin className="w-3 h-3" /> LinkedIn
+              <Linkedin className="w-3.5 h-3.5" /> LinkedIn
             </a>
             <a
               href={RESUME_URL}
               download="Ragil_Immanuvel_Resume.pdf"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary/15 border border-primary/40 font-mono text-xs text-primary hover:bg-primary/25 transition-colors"
+              className="flex-1 min-w-[100px] flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary/15 border border-primary/40 font-mono text-xs text-primary hover:bg-primary/25 transition-colors font-semibold"
             >
-              <Download className="w-3 h-3" /> Resume
+              <Download className="w-3.5 h-3.5" /> Resume
             </a>
             <button
               onClick={() => {
                 setMobileOpen(false);
                 setLocation("/rpg");
               }}
-              className="flex items-center gap-1 px-3 py-1.5 rounded bg-amber-500/15 border border-amber-500/40 font-mono text-xs text-amber-400 hover:bg-amber-500/25 transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-amber-500/15 border border-amber-500/40 font-mono text-xs text-amber-400 hover:bg-amber-500/25 transition-colors font-bold"
             >
-              <span>👾</span> RPG MODE
+              <span>👾</span> LAUNCH RETRO RPG MODE
             </button>
           </div>
         </div>

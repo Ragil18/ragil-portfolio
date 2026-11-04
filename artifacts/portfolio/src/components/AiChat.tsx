@@ -92,9 +92,14 @@ export function AiChat({ initialQuery }: { initialQuery?: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const chatContextRef = useRef<ChatContext>({});
   const { toast } = useToast();
+  const isInitialMount = useRef(true);
 
-  // Scroll to bottom on new message
+  // Scroll to bottom on new message (skipping initial mount so page opens at top)
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     if (scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -235,7 +240,7 @@ export function AiChat({ initialQuery }: { initialQuery?: string }) {
   };
 
   return (
-    <Card className="flex flex-col h-[650px] border border-cyan-500/30 bg-[#060913]/90 backdrop-blur-xl rounded-xl overflow-hidden shadow-2xl shadow-cyan-950/40">
+    <Card className="flex flex-col h-[520px] sm:h-[600px] lg:h-[650px] border border-cyan-500/30 bg-[#060913]/90 backdrop-blur-xl rounded-xl overflow-hidden shadow-2xl shadow-cyan-950/40">
       {/* ─── Top Telemetry & Controls Bar ─── */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-cyan-500/20 bg-cyan-950/20 shrink-0">
         <div className="flex items-center gap-2">
@@ -498,13 +503,13 @@ export function AiChat({ initialQuery }: { initialQuery?: string }) {
           <Sparkles className="w-3 h-3 text-cyan-400" />
           <span>SUGGESTED NEXT INQUIRIES:</span>
         </div>
-        <div className="flex flex-wrap gap-1.5 mb-2.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 mb-2.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {followUps.map((item, fIdx) => (
             <button
               key={fIdx}
               onClick={() => handleSend(item)}
               disabled={isTyping}
-              className="text-[10px] font-mono px-2 py-1 rounded border border-cyan-500/25 text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/60 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-left"
+              className="text-[10px] font-mono px-2.5 py-1 rounded-full border border-cyan-500/25 text-cyan-300/80 hover:text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/60 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-left whitespace-nowrap shrink-0"
             >
               &gt; {item}
             </button>
