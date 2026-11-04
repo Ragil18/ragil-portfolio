@@ -90,10 +90,19 @@ export function AiChat({ initialQuery }: { initialQuery?: string }) {
   ]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
   const chatContextRef = useRef<ChatContext>({});
   const { toast } = useToast();
-  // Scroll to bottom of internal chat viewport ONLY (never scrolls the browser window)
+
+  // Scroll to bottom of internal chat viewport ONLY after user interaction (never on initial page load)
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (messages.length <= 1 && !isTyping) {
+      return;
+    }
     if (scrollRef.current) {
       const viewport = scrollRef.current.closest("[data-radix-scroll-area-viewport]") as HTMLElement | null;
       if (viewport) {
