@@ -1,12 +1,13 @@
-import { Router } from "express";
-import OpenAI from "openai";
-import profile from "../data/profile.json" assert { type: "json" };
-import experience from "../data/experience.json" assert { type: "json" };
-import projects from "../data/projects.json" assert { type: "json" };
-import skills from "../data/skills.json" assert { type: "json" };
-import certifications from "../data/certifications.json" assert { type: "json" };
+import { Router, type IRouter, type Request, type Response } from "express";
+import { OpenAI } from "openai";
+import { logger } from "../lib/logger";
+import profile from "../data/profile.json" with { type: "json" };
+import experience from "../data/experience.json" with { type: "json" };
+import projects from "../data/projects.json" with { type: "json" };
+import skills from "../data/skills.json" with { type: "json" };
+import certifications from "../data/certifications.json" with { type: "json" };
 
-const router = Router();
+const router: IRouter = Router();
 
 function buildKnowledgeBase(): string {
   return `
@@ -18,19 +19,27 @@ Location: ${profile.location}
 Industries: ${profile.industries.join(", ")}
 
 ## KEY IMPACT METRICS
-${Object.entries(profile.impact_metrics).map(([k, v]) => `- ${k.replace(/_/g, " ")}: ${v}`).join("\n")}
+${Object.entries(profile.impact_metrics)
+  .map(([k, v]) => `- ${k.replace(/_/g, " ")}: ${v}`)
+  .join("\n")}
 
 ## EXPERIENCE
-${experience.experience.map((e) => `
+${experience.experience
+  .map(
+    (e: any) => `
 ### ${e.role} at ${e.company} (${e.period})
 ${e.description}
 Achievements:
-${e.achievements.map((a) => `- ${a}`).join("\n")}
+${e.achievements.map((a: any) => `- ${a}`).join("\n")}
 Technologies: ${e.technologies.join(", ")}
-`).join("\n")}
+`,
+  )
+  .join("\n")}
 
 ## PROJECTS (${projects.projects.length} total)
-${projects.projects.map((p) => `
+${projects.projects
+  .map(
+    (p: any) => `
 ### ${p.name} (${p.category})
 Tools: ${p.tools.join(", ")}
 Business Problem: ${p.problem}
@@ -38,16 +47,23 @@ Solution: ${p.solution}
 Impact: ${p.impact.join(" | ")}
 KPIs: ${p.kpis.join(", ")}
 Stakeholders: ${p.stakeholders.join(", ")}
-`).join("\n")}
+`,
+  )
+  .join("\n")}
 
 ## SKILLS
-${Object.values(skills.skills).map((cat) => `${cat.label}: ${cat.tools.map((t) => `${t.name} (${t.proficiency})`).join(", ")}`).join("\n")}
+${Object.values(skills.skills)
+  .map(
+    (cat: any) =>
+      `${cat.label}: ${cat.tools.map((t: any) => `${t.name} (${t.proficiency})`).join(", ")}`,
+  )
+  .join("\n")}
 
 ## BUSINESS ANALYST CAPABILITIES
 ${skills.business_analyst_capabilities.join("\n")}
 
 ## CERTIFICATIONS
-${certifications.certifications.map((c) => `- ${c.name} by ${c.issuer}`).join("\n")}
+${certifications.certifications.map((c: any) => `- ${c.name} by ${c.issuer}`).join("\n")}
 
 ## CURRENTLY LEARNING
 ${certifications.currently_learning.join(", ")}
@@ -70,7 +86,7 @@ Guidelines:
 KNOWLEDGE BASE:
 ${KNOWLEDGE_BASE}`;
 
-router.post("/ai/chat", async (req, res) => {
+router.post("/ai/chat", async (req: Request, res: Response) => {
   const apiKey = process.env["OPENAI_API_KEY"];
 
   if (!apiKey) {
@@ -93,7 +109,7 @@ router.post("/ai/chat", async (req, res) => {
 
   const openai = new OpenAI({ apiKey });
 
-  const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
+  const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
     { role: "system", content: SYSTEM_PROMPT },
     ...history.slice(-10).map((m) => ({
       role: m.role as "user" | "assistant",
@@ -124,9 +140,9 @@ router.post("/ai/chat", async (req, res) => {
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
     res.end();
   } catch (err) {
-    req.log.error({ err }, "OpenAI chat error");
+    logger.error({ err }, "OpenAI chat error");
     res.write(
-      `data: ${JSON.stringify({ error: "AI request failed. Please check your API key." })}\n\n`
+      `data: ${JSON.stringify({ error: "AI request failed. Please check your API key." })}\n\n`,
     );
     res.end();
   }
